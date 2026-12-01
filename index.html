@@ -1,143 +1,199 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sociologia Anotada</title>
-    <link rel="shortcut icon" href="Imagens/favicon4.ico" type="image/x-icon">
-    <link rel="stylesheet" href="style/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sociologia Anotada — ENEM · Vestibulares</title>
+  <link rel="shortcut icon" href="Imagens/favicon4.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Fredoka:wght@600;700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style/style.css" />
 </head>
 <body>
-    <header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand-group" aria-label="Logo Sociologia Anotada">
+        <img
+          src="Imagens/Sociologia Anotada com Alvo (2).png"
+          alt="Logo Sociologia Anotada"
+          class="logo-badge"
+        />
+        <div class="brand-text">
+          <span class="brand-title">Sociologia Anotada</span>
+          <span class="brand-sub">ENEM · Vestibulares</span>
+        </div>
+      </a>
 
-        <img src="Imagens/Logótipo 3D de Sociologia Anotada (20).png" alt="Logo da Sociologia Anotada" class="logo">
-    </header>
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar autor, eixo ou questão… (ex.: Durkheim, trabalho, ENEM 2023)"
+          aria-label="Buscar autor, eixo ou questão"
+        />
+      </div>
 
-    <nav class="menu">
-        <!-- Botão hambúrguer à esquerda dentro da barra amarela (escondido no desktop) -->
-        <button type="button" class="btn-hamburguer" aria-label="Abrir menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link active">Home</a>
 
-        <!-- Abas de navegação: ficam na barra no desktop e viram aba lateral no mobile -->
-        <div class="links-menu">
-            <a href="https://sociologiaanotada.com.br/">Início</a>
-
-            <div class="dropdown">
-                <a href="#" class="dropbtn">ENEM</a>
-                <div class="dropdown-content">
-                    <a href="enexame.html" target="_blank" rel="noopener noreferrer">Exame</a>
-                    <a href="enincidencia.html" target="_blank" rel="noopener noreferrer">Incidência</a>
-                </div>
-            </div>
-
-            <div class="dropdown">
-                <a href="#" class="dropbtn">Aulas</a>
-                <div class="dropdown-content">
-                    <a href="aautores.html" target="_blank" rel="noopener noreferrer">Autores</a>
-                    <a href="aeixos.html" target="_blank" rel="noopener noreferrer">Eixos</a>
-                    <a href="aroteiro.html" target="_blank" rel="noopener noreferrer">Roteiro</a>
-                </div>
-            </div>
-
-            <div class="dropdown">
-                <a href="#" class="dropbtn">Questões</a>
-                <div class="dropdown-content">
-                    <a href="qautores.html" target="_blank" rel="noopener noreferrer">Autores</a>
-                    <a href="qeixos.html" target="_blank" rel="noopener noreferrer">Eixos</a>
-                    <a href="qedicao.html" target="_blank" rel="noopener noreferrer">Edição</a>
-                </div>
-            </div>
+        <div class="nav-item">
+          <button type="button" class="nav-drop-btn" aria-expanded="false">
+            ENEM ▾
+          </button>
+          <div class="dropdown-menu">
+            <a href="exameanotado.html" target="_blank" rel="noopener noreferrer">O Exame Anotado</a>
+            <a href="pensamentocritico.html" target="_blank" rel="noopener noreferrer">Pensamento Crítico</a>
+            <a href="incidenciaanotada.html" target="_blank" rel="noopener noreferrer">Incidência Anotada</a>
+          </div>
         </div>
 
-        <!-- Ícones sociais à direita dentro da barra amarela -->
-        <div class="redes-sociais">
-            <a href="https://www.instagram.com/sociologiaanotada" target="_blank" rel="noopener noreferrer">
-                <img src="Imagens/Iconeinstagram9.png" alt="Instagram" class="icone-rede">
-            </a>
-            <a href="https://www.youtube.com/@sociologiaanotada" target="_blank" rel="noopener noreferrer">
-                <img src="Imagens/Iconeyoutube8.png" alt="YouTube" class="icone-rede">
-            </a>
+        <div class="nav-item">
+          <button type="button" class="nav-drop-btn" aria-expanded="false">
+            Questões ▾
+          </button>
+          <div class="dropdown-menu">
+            <a href="autor.html" target="_blank" rel="noopener noreferrer">Por Autor</a>
+            <a href="eixo.html" target="_blank" rel="noopener noreferrer">Por Eixo-temático</a>
+          </div>
         </div>
-    </nav>
+      </nav>
 
-    <main>
-        <section class="imagem" id="img01"></section>
+      <button type="button" class="theme-btn" id="themeToggle" title="Alternar tonalidade" aria-label="Alternar tonalidade">
+        🌙
+      </button>
+    </div>
+  </header>
 
-        <section class="texto">
-            <article>
-                <h1>Puxa a seta!</h1>
-                <p>
-                    Bem-vindo ao Sociologia Anotada.
-                    A Sociologia não precisa ser um emaranhado de conceitos abstratos, nem a leitura dos clássicos precisa parecer uma missão impossível. O Sociologia Anotada nasceu para transformar o estudo das Ciências Sociais em um processo prático e orientado à resolução de questões do ENEM, vestibulares pelo país e também para auxiliar de modo complementar o estudo para as provas escolares.
-                    Aqui, nós não apenas explicamos a teoria: nós construímos o raciocínio junto com você, ao vivo na tela. Assim, você aprenderá a dominar as questões do ENEM, vestibulares e desmistificar textos acadêmicos. O nosso método é direto: grifar, conectar e puxar a seta! Pegou o caderno? Explore nossos conteúdos, compatilhe nossos materiais e venha fazer suas anotações e refletir sobre o mundo da Sociologia e seus mistério. Papel e caneta na mão e vem com a gente!
-                </p>
-            </article>
-        </section>
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="method-pill">🎯 Método: grifar, conectar e puxar a seta</div>
+        <h1>
+          Sociologia para o ENEM <span class="highlight-yellow">sem enrolação</span>
+        </h1>
+        <p class="hero-desc">
+          A Sociologia não precisa ser um emaranhado de conceitos abstratos. Aqui a teoria vira prática: construímos o raciocínio junto com você, ao vivo na tela, direto na resolução de questões.
+        </p>
+        <div class="hero-buttons">
+          <a href="autor.html" target="_blank" rel="noopener noreferrer" class="btn-primary-orange">Resolver questões →</a>
+          <a href="eixo.html" target="_blank" rel="noopener noreferrer" class="btn-outline-light">Explorar conteúdos</a>
+        </div>
+      </div>
+    </section>
 
-        <section class="imagem" id="img02"></section>
-    </main>
+    <section class="imagem" id="img01" aria-label="Ilustração Mira e Caneta 1"></section>
 
-    <footer>
-        <p>Site criado para a Sociologia Anotada</p>
-    </footer>
+    <section class="texto">
+      <article>
+        <h1>Puxa a seta!</h1>
+        <p>
+          Bem-vindo ao Sociologia Anotada.
+          A Sociologia não precisa ser um emaranhado de conceitos abstratos, nem a leitura dos clássicos precisa parecer uma missão impossível. O Sociologia Anotada nasceu para transformar o estudo das Ciências Sociais em um processo prático e orientado à resolução de questões do ENEM, vestibulares pelo país e também para auxiliar de modo complementar o estudo para as provas escolares.
+        </p>
+        <p>
+          Aqui, nós não apenas explicamos a teoria: nós construímos o raciocínio junto com você, ao vivo na tela. Assim, você aprenderá a dominar as questões do ENEM, vestibulares e desmistificar textos acadêmicos. O nosso método é direto: grifar, conectar e puxar a seta! Pegou o caderno? Explore nossos conteúdos, compartilhe nossos materiais e venha fazer suas anotações e refletir sobre o mundo da Sociologia e seus mistérios. Papel e caneta na mão e vem com a gente!
+        </p>
+      </article>
+    </section>
 
-    <script>
-        const btn = document.querySelector('.btn-hamburguer');
-        const linksMenu = document.querySelector('.links-menu');
-        const navMenu = document.querySelector('nav.menu');
+    <section class="imagem" id="img02" aria-label="Ilustração Mira e Caneta 2"></section>
 
-        function posicionarMenuAbaixoDaBarra() {
-            if (!btn || !linksMenu || !navMenu) return;
+    <section class="yellow-cta-banner">
+      <div class="yellow-banner-inner">
+        <div>
+          <h2 class="yellow-banner-title">PEGOU O CADERNO? PAPEL E CANETA NA MÃO! ✍</h2>
+          <p class="yellow-banner-sub">
+            Acompanhe as aulas ao vivo no YouTube e as novidades no Instagram.
+          </p>
+        </div>
+        <div class="social-pills">
+          <a href="https://www.instagram.com/sociologiaanotada" target="_blank" rel="noopener noreferrer">
+            <img src="Imagens/Iconeinstagram9.png" alt="Instagram" class="icone-rede" />
+          </a>
+          <a href="https://www.youtube.com/@sociologiaanotada" target="_blank" rel="noopener noreferrer">
+            <img src="Imagens/Iconeyoutube8.png" alt="YouTube" class="icone-rede" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            if (window.innerWidth <= 768) {
-                const navRect = navMenu.getBoundingClientRect();
-                const btnRect = btn.getBoundingClientRect();
-                linksMenu.style.position = 'fixed';
-                linksMenu.style.top = `${Math.round(navRect.bottom)}px`;
-                linksMenu.style.left = `${Math.round(btnRect.left)}px`;
-            } else {
-                linksMenu.style.position = '';
-                linksMenu.style.top = '';
-                linksMenu.style.left = '';
-            }
+  <footer class="site-footer">
+    <div class="footer-top">
+      <img
+        src="Imagens/Sociologia Anotada com Alvo (2).png"
+        alt="Logo Sociologia Anotada"
+        class="footer-logo"
+      />
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>ENEM</h3>
+        <ul>
+          <li><a href="exameanotado.html" target="_blank" rel="noopener noreferrer">O Exame Anotado</a></li>
+          <li><a href="pensamentocritico.html" target="_blank" rel="noopener noreferrer">Pensamento Crítico</a></li>
+          <li><a href="incidenciaanotada.html" target="_blank" rel="noopener noreferrer">Incidência Anotada</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="title-questoes">Questões</h3>
+        <ul>
+          <li><a href="autor.html" target="_blank" rel="noopener noreferrer">Por Autor</a></li>
+          <li><a href="eixo.html" target="_blank" rel="noopener noreferrer">Por Eixo-temático</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © Sociologia Anotada — grifar, conectar e puxar a seta! ✎
+    </div>
+  </footer>
+
+  <script>
+    // Menus suspensos do cabeçalho
+    document.querySelectorAll(".nav-drop-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const item = btn.closest(".nav-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("open"));
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        } else {
+          btn.setAttribute("aria-expanded", "false");
         }
+      });
+    });
 
-        if (btn && linksMenu) {
-            btn.addEventListener('click', () => {
-                const vaiAbrir = !linksMenu.classList.contains('ativo');
-                if (vaiAbrir) {
-                    posicionarMenuAbaixoDaBarra();
-                }
-                linksMenu.classList.toggle('ativo');
-                btn.classList.toggle('ativo');
-            });
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".nav-item").forEach((el) => {
+        el.classList.remove("open");
+        const dropBtn = el.querySelector(".nav-drop-btn");
+        if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
+      });
+    });
 
-            window.addEventListener('scroll', () => {
-                if (linksMenu.classList.contains('ativo')) {
-                    posicionarMenuAbaixoDaBarra();
-                }
-            }, { passive: true });
+    // Botão de tonalidade
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle?.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
 
-            window.addEventListener('resize', () => {
-                if (linksMenu.classList.contains('ativo')) {
-                    posicionarMenuAbaixoDaBarra();
-                } else if (window.innerWidth > 768) {
-                    posicionarMenuAbaixoDaBarra();
-                }
-            });
-        }
-
-        document.querySelectorAll('.dropdown .dropbtn').forEach((dropbtn) => {
-            dropbtn.addEventListener('click', (e) => {
-                if (window.innerWidth <= 768) {
-                    e.preventDefault();
-                    dropbtn.parentElement.classList.toggle('ativo');
-                }
-            });
-        });
-    </script>
+    // Busca rápida rolando até a seção de texto ao pressionar Enter
+    const searchInput = document.getElementById("searchInput");
+    searchInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && searchInput.value.trim() !== "") {
+        e.preventDefault();
+        document.querySelector("section.texto")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,222 @@
+.sub-hero {
+  display: block;
+  background: linear-gradient(145deg, #1E0452 0%, #350493 55%, #5500AA 100%);
+  padding: 3.2rem 1.75rem 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sub-hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #ffe680;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  color: #ffd919;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.sub-hero h1 {
+  font-family: "Bebas Neue", "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  letter-spacing: 0.8px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.sub-hero p {
+  max-width: 760px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sub-main {
+  display: block;
+  background-color: #ffffff;
+  color: #111111;
+  padding: 3rem 1.75rem 4rem;
+}
+
+.sub-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.4rem;
+}
+
+.hub-card {
+  background: #f8f5ff;
+  border: 1px solid #dfd3ff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: #160738;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(36, 4, 99, 0.12);
+  border-color: #5500aa;
+}
+
+.hub-card h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #240463;
+  margin-bottom: 0.45rem;
+}
+
+.hub-card p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #33294d;
+}
+
+.hub-cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ff5a00;
+}
+
+.bloco-resumo {
+  display: block;
+  background: #f8f5ff;
+  border-left: 5px solid #5500aa;
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.bloco-resumo h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #240463;
+  margin-bottom: 0.75rem;
+}
+
+.bloco-resumo p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #1c1630;
+  margin-bottom: 0.85rem;
+}
+
+.bloco-resumo p:last-child {
+  margin-bottom: 0;
+}
+
+.secao-questoes-titulo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #240463;
+  margin-bottom: 1.1rem;
+}
+
+.lista-questoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card-questao {
+  display: block;
+  border: 1px solid #e2daf7;
+  border-radius: 16px;
+  padding: 1.6rem;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(36, 4, 99, 0.05);
+}
+
+.questao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.questao-ano {
+  background: #240463;
+  color: #ffd919;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+
+.questao-enunciado {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #16161d;
+  margin-bottom: 1rem;
+}
+
+.anotacao-seta {
+  display: block;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #261900;
+}
+
+body.dark-mode .sub-main {
+  background-color: #1b0c38;
+  color: #f5f0ff;
+}
+
+body.dark-mode .hub-card,
+body.dark-mode .bloco-resumo,
+body.dark-mode .card-questao {
+  background: #24124a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f5f0ff;
+}
+
+body.dark-mode .hub-card h2,
+body.dark-mode .bloco-resumo h2,
+body.dark-mode .secao-questoes-titulo {
+  color: #ffd919;
+}
+
+body.dark-mode .hub-card p,
+body.dark-mode .bloco-resumo p,
+body.dark-mode .questao-enunciado {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.dark-mode .anotacao-seta {
+  background: rgba(247, 198, 0, 0.12);
+  border-color: rgba(247, 198, 0, 0.35);
+  color: #fff3b0;
+}
