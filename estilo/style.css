@@ -144,6 +144,60 @@ body {
   color: rgba(255, 255, 255, 0.75);
 }
 
+.search-results {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #240463;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  z-index: 300;
+}
+
+.search-results.open {
+  display: block;
+}
+
+.search-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover,
+.search-result-item.active {
+  background: rgba(255, 217, 25, 0.18);
+  color: var(--text-muted);
+}
+
+.search-result-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .main-nav {
   display: flex;
   align-items: center;

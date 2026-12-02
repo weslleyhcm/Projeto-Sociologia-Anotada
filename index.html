@@ -34,7 +34,9 @@
           id="searchInput"
           placeholder="Buscar autor, eixo ou questão… (ex.: Durkheim, trabalho, ENEM 2023)"
           aria-label="Buscar autor, eixo ou questão"
+          autocomplete="off"
         />
+        <div id="searchResults" class="search-results" role="listbox"></div>
       </div>
 
       <nav class="main-nav" aria-label="Navegação principal">
@@ -156,18 +158,19 @@
   </footer>
 
   <script>
-    // Menus suspensos do cabeçalho
     document.querySelectorAll(".nav-drop-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         const item = btn.closest(".nav-item");
         const isOpen = item.classList.contains("open");
-        document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("open"));
+        document.querySelectorAll(".nav-item").forEach((el) => {
+          el.classList.remove("open");
+          const dropBtn = el.querySelector(".nav-drop-btn");
+          if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
+        });
         if (!isOpen) {
           item.classList.add("open");
           btn.setAttribute("aria-expanded", "true");
-        } else {
-          btn.setAttribute("aria-expanded", "false");
         }
       });
     });
@@ -180,18 +183,120 @@
       });
     });
 
-    // Botão de tonalidade
     const themeToggle = document.getElementById("themeToggle");
     themeToggle?.addEventListener("click", () => {
       document.body.classList.toggle("dark-mode");
     });
 
-    // Busca rápida rolando até a seção de texto ao pressionar Enter
+    const SEARCH_ITEMS = [
+      { label: "O Exame Anotado", url: "exameanotado.html", tag: "ENEM" },
+      { label: "Pensamento Crítico", url: "pensamentocritico.html", tag: "ENEM" },
+      { label: "Incidência Anotada", url: "incidenciaanotada.html", tag: "ENEM" },
+      { label: "Por Autor", url: "autor.html", tag: "Questões" },
+      { label: "Autor", url: "autor.html", tag: "Questões" },
+      { label: "Por Eixo-temático", url: "eixo.html", tag: "Questões" },
+      { label: "Eixo", url: "eixo.html", tag: "Questões" },
+      { label: "Karl Marx", url: "karlmarx.html", tag: "Autor" },
+      { label: "Max Weber", url: "maxweber.html", tag: "Autor" },
+      { label: "Émile Durkheim", url: "emiledurkheim.html", tag: "Autor" },
+      { label: "Hannah Arendt", url: "hannahaarendt.html", tag: "Autor" },
+      { label: "Cidadania e Justiça", url: "cidadaniaejustica.html", tag: "Eixo" }
+    ];
+
     const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    let activeIndex = 0;
+
+    function normalizarTexto(texto) {
+      return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function filtrarItens(termo) {
+      const query = normalizarTexto(termo);
+      if (!query) return [];
+
+      return SEARCH_ITEMS.filter((item) => {
+        const labelLimpo = normalizarTexto(item.label);
+        const palavras = labelLimpo.split(/[\s-]+/);
+        return palavras.some((palavra) => palavra.startsWith(query));
+      }).sort((a, b) => {
+        const aStartsFirst = normalizarTexto(a.label).startsWith(query) ? 0 : 1;
+        const bStartsFirst = normalizarTexto(b.label).startsWith(query) ? 0 : 1;
+        return aStartsFirst - bStartsFirst;
+      });
+    }
+
+    function atualizarDestaque() {
+      const links = searchResults.querySelectorAll(".search-result-item");
+      links.forEach((link, idx) => {
+        link.classList.toggle("active", idx === activeIndex);
+      });
+    }
+
+    function renderResultados(itens) {
+      activeIndex = 0;
+
+      if (!searchInput.value.trim()) {
+        searchResults.classList.remove("open");
+        searchResults.innerHTML = "";
+        return;
+      }
+
+      if (itens.length === 0) {
+        searchResults.innerHTML = `<div class="search-empty">Nenhum resultado encontrado.</div>`;
+        searchResults.classList.add("open");
+        return;
+      }
+
+      searchResults.innerHTML = itens
+        .map(
+          (item, idx) => `
+          <a href="${item.url}" class="search-result-item ${idx === 0 ? "active" : ""}" role="option">
+            <span>${item.label}</span>
+            <span class="search-result-tag">${item.tag}</span>
+          </a>`
+        )
+        .join("");
+
+      searchResults.classList.add("open");
+    }
+
+    searchInput?.addEventListener("input", () => {
+      renderResultados(filtrarItens(searchInput.value));
+    });
+
+    searchInput?.addEventListener("focus", () => {
+      if (searchInput.value.trim()) {
+        renderResultados(filtrarItens(searchInput.value));
+      }
+    });
+
     searchInput?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && searchInput.value.trim() !== "") {
+      const itens = filtrarItens(searchInput.value);
+
+      if (e.key === "ArrowDown" && itens.length > 0) {
         e.preventDefault();
-        document.querySelector("section.texto")?.scrollIntoView({ behavior: "smooth" });
+        activeIndex = (activeIndex + 1) % itens.length;
+        atualizarDestaque();
+      } else if (e.key === "ArrowUp" && itens.length > 0) {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + itens.length) % itens.length;
+        atualizarDestaque();
+      } else if (e.key === "Enter" && itens.length > 0) {
+        e.preventDefault();
+        window.location.href = itens[activeIndex]?.url || itens[0].url;
+      } else if (e.key === "Escape") {
+        searchResults.classList.remove("open");
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) {
+        searchResults.classList.remove("open");
       }
     });
   </script>
