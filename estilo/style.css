@@ -378,7 +378,6 @@ main {
 }
 
 section.imagem {
-  background-color: #5500aa;
   color: var(--white);
   box-shadow: inset 6px 6px 13px rgba(0, 0, 0, 0.35);
   background-size: contain;
@@ -393,10 +392,12 @@ section.imagem {
 }
 
 section#img01 {
+  background-color: #5500aa;
   background-image: url("../Imagens/Logótipo\ 3D\ Sociologia\ Anotada\ 99.png");
 }
 
 section#img02 {
+  background-color: #5500aa;
   background-image: url("../Imagens/Logótipo\ 3D\ Sociologia\ Anotada\ 100.png");
 }
 
