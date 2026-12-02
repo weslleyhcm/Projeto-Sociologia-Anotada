@@ -26,7 +26,7 @@ body.dark-mode {
   --text-dark: #f5f0ff;
   --card-bg: #2a1258;
 }
-- { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
   background: var(--cor0); color: var(--text-dark);
@@ -134,7 +134,7 @@ body.dark-mode .seg-tab { color: #d9c9ff; }
 .content-card:active { transform: scale(0.97); }
 .content-card .thumb {
   width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-  display: grid; place-items: center; font-size: 1.5rem; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff;
 }
 .content-card .txt { min-width: 0; }
 .content-card .txt strong { display: block; font-size: 0.98rem; line-height: 1.25; }
@@ -205,7 +205,7 @@ body.dark-mode .foot-note { color: rgba(255,255,255,0.55); border-color: rgba(25
     <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tonalidade">🌙</button>
   </header>
 
-  <section class="mini-hero">
+  <section class="mini-hero" id="inicio">
     <span class="pill">✍ Método: anota aí!</span>
     <h1>Sociologia <span class="hl">direto ao ponto</span></h1>
     <p>Escolha um conteúdo abaixo e comece a construir suas anotações.</p>
@@ -223,46 +223,129 @@ body.dark-mode .foot-note { color: rgba(255,255,255,0.55); border-color: rgba(25
 
   <section id="panelAutores" class="card-grid">
     <a class="content-card" href="karlmarx.html">
-      <div class="thumb t1">✊</div>
+      <div class="thumb t1">
+        <!-- Engrenagem: Trabalho e produção -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
       <div class="txt"><strong>Karl Marx</strong><span>Clássico · Classes e conflito</span></div>
     </a>
+
     <a class="content-card" href="maxweber.html">
-      <div class="thumb t2">⚖️</div>
+      <div class="thumb t2">
+        <!-- Conexão social: Ação social -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </div>
       <div class="txt"><strong>Max Weber</strong><span>Clássico · Ação social</span></div>
     </a>
+
     <a class="content-card" href="hannaharendt.html">
-      <div class="thumb t3">🕊️</div>
+      <div class="thumb t3">
+        <!-- Colunas / Templo: Ágora e Política -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="22" x2="21" y2="22"></line>
+          <line x1="6" y1="18" x2="6" y2="11"></line>
+          <line x1="10" y1="18" x2="10" y2="11"></line>
+          <line x1="14" y1="18" x2="14" y2="11"></line>
+          <line x1="18" y1="18" x2="18" y2="11"></line>
+          <polygon points="12 2 20 7 4 7"></polygon>
+        </svg>
+      </div>
       <div class="txt"><strong>Hannah Arendt</strong><span>Moderna · Poder e política</span></div>
     </a>
+
     <a class="content-card" href="michelfoucault.html">
-      <div class="thumb t4">🔒</div>
+      <div class="thumb t4">
+        <!-- Olho: Panóptico e Vigilância -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </div>
       <div class="txt"><strong>Michel Foucault</strong><span>Contemporâneo · Poder e saber</span></div>
     </a>
+
     <a class="content-card" href="autor.html">
-      <div class="thumb t1">📚</div>
+      <div class="thumb t1">
+        <!-- Estante / Índice completo -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+      </div>
       <div class="txt"><strong>Todos os autores</strong><span>Índice completo</span></div>
     </a>
   </section>
 
   <section id="panelEixos" class="card-grid panel-hidden">
     <a class="content-card" href="cidadaniaejustica.html">
-      <div class="thumb t1">🗳️</div>
+      <div class="thumb t1">
+        <!-- Balança: Cidadania e Justiça -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"></path>
+          <path d="M5 7h14"></path>
+          <path d="M5 7l-3 7h6l-3-7z"></path>
+          <path d="M19 7l-3 7h6l-3-7z"></path>
+          <path d="M8 21h8"></path>
+        </svg>
+      </div>
       <div class="txt"><strong>Cidadania e Justiça</strong><span>Eixo-temático</span></div>
     </a>
+
     <a class="content-card" href="relacoesculturais.html">
-      <div class="thumb t2">🎭</div>
+      <div class="thumb t2">
+        <!-- Bússola / Horizonte: Relações Culturais -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+      </div>
       <div class="txt"><strong>Relações Culturais</strong><span>Eixo-temático</span></div>
     </a>
+
     <a class="content-card" href="relacoesetnicorraciais.html">
-      <div class="thumb t3">🤝</div>
+      <div class="thumb t3">
+        <!-- Punho levantado: Resistência e Relações Étnico-raciais -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 21v-5.5C6.5 14.5 6 13 6 11V8.5a1.5 1.5 0 0 1 3 0V10"></path>
+          <path d="M9 8.5V6a1.5 1.5 0 0 1 3 0v3.5"></path>
+          <path d="M12 6a1.5 1.5 0 0 1 3 0v3.5"></path>
+          <path d="M15 7a1.5 1.5 0 0 1 3 0v5c0 2.2-1 3.8-2.5 4.8V21"></path>
+          <path d="M6 11.5h7.5a2 2 0 0 1 2 2v.5"></path>
+        </svg>
+      </div>
       <div class="txt"><strong>Relações Étnico-raciais</strong><span>Eixo-temático</span></div>
     </a>
+
     <a class="content-card" href="relacoesdegenero.html">
-      <div class="thumb t4">💜</div>
+      <div class="thumb t4">
+        <!-- Equilíbrio / Paridade: Relações de Gênero -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="8.5" y1="10" x2="15.5" y2="10"></line>
+          <line x1="8.5" y1="14" x2="15.5" y2="14"></line>
+        </svg>
+      </div>
       <div class="txt"><strong>Relações de Gênero</strong><span>Eixo-temático</span></div>
     </a>
+
     <a class="content-card" href="eixo.html">
-      <div class="thumb t1">🗂️</div>
+      <div class="thumb t1">
+        <!-- Camadas / Eixos: Índice completo -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
       <div class="txt"><strong>Todos os eixos</strong><span>Índice completo</span></div>
     </a>
   </section>
