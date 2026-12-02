@@ -158,19 +158,18 @@
   </footer>
 
   <script>
+    // Menus suspensos do cabeçalho
     document.querySelectorAll(".nav-drop-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         const item = btn.closest(".nav-item");
         const isOpen = item.classList.contains("open");
-        document.querySelectorAll(".nav-item").forEach((el) => {
-          el.classList.remove("open");
-          const dropBtn = el.querySelector(".nav-drop-btn");
-          if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
-        });
+        document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("open"));
         if (!isOpen) {
           item.classList.add("open");
           btn.setAttribute("aria-expanded", "true");
+        } else {
+          btn.setAttribute("aria-expanded", "false");
         }
       });
     });
@@ -183,11 +182,13 @@
       });
     });
 
+    // Botão de tonalidade
     const themeToggle = document.getElementById("themeToggle");
     themeToggle?.addEventListener("click", () => {
       document.body.classList.toggle("dark-mode");
     });
 
+    // Busca por início de palavra (1ª, 2ª, ...) e, sucessivamente, a partir da 2ª letra
     const SEARCH_ITEMS = [
       { label: "O Exame Anotado", url: "exameanotado.html", tag: "ENEM" },
       { label: "Pensamento Crítico", url: "pensamentocritico.html", tag: "ENEM" },
@@ -215,19 +216,55 @@
         .trim();
     }
 
+    // Retorna a pontuação da melhor posição encontrada:
+    // 0, 1, 2... = início da 1ª, 2ª, 3ª... palavra
+    // 100 + idx = ocorrência a partir da 2ª letra (idx >= 1) de alguma palavra
+    function pontuacaoBusca(labelLimpo, query) {
+      const palavras = labelLimpo.split(/[\s-]+/);
+      let melhor = Infinity;
+
+      palavras.forEach((palavra, indicePalavra) => {
+        if (palavra.startsWith(query)) {
+          melhor = Math.min(melhor, indicePalavra);
+        } else {
+          const posNaPalavra = palavra.indexOf(query);
+          if (posNaPalavra > 0) {
+            melhor = Math.min(melhor, 100 + posNaPalavra);
+          }
+        }
+      });
+
+      return melhor;
+    }
+
     function filtrarItens(termo) {
       const query = normalizarTexto(termo);
       if (!query) return [];
 
-      return SEARCH_ITEMS.filter((item) => {
-        const labelLimpo = normalizarTexto(item.label);
-        const palavras = labelLimpo.split(/[\s-]+/);
-        return palavras.some((palavra) => palavra.startsWith(query));
-      }).sort((a, b) => {
-        const aStartsFirst = normalizarTexto(a.label).startsWith(query) ? 0 : 1;
-        const bStartsFirst = normalizarTexto(b.label).startsWith(query) ? 0 : 1;
-        return aStartsFirst - bStartsFirst;
-      });
+      const comInicioPalavra = SEARCH_ITEMS
+        .map((item) => ({
+          item,
+          score: pontuacaoBusca(normalizarTexto(item.label), query)
+        }))
+        .filter((entry) => entry.score < 100);
+
+      // Se existir palavra começando com o termo, mostra apenas elas (1ª, 2ª palavra...),
+      // sem misturar letras no meio de outras palavras
+      if (comInicioPalavra.length > 0) {
+        return comInicioPalavra
+          .sort((a, b) => a.score - b.score)
+          .map((entry) => entry.item);
+      }
+
+      // Caso contrário, avança sucessivamente para a 2ª letra em diante
+      return SEARCH_ITEMS
+        .map((item) => ({
+          item,
+          score: pontuacaoBusca(normalizarTexto(item.label), query)
+        }))
+        .filter((entry) => entry.score >= 100)
+        .sort((a, b) => a.score - b.score)
+        .map((entry) => entry.item);
     }
 
     function atualizarDestaque() {
