@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Sociologia Anotada — Grade com Abas</title>
+<link rel="shortcut icon" href="Imagens/favicon4.ico" type="image/x-icon" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --purple-deep: #240463;
+  --purple-hero: #380796;
+  --yellow-bright: #ffd919;
+  --orange-cta: #ff5a00;
+  --white: #ffffff;
+  --border-subtle: rgba(255,255,255,0.14);
+  --cor0: #ffffff;
+  --text-dark: #111111;
+  --card-bg: #f5f1ff;
+}
+body.dark-mode {
+  --purple-hero: #1d0352;
+  --cor0: #1b0c38;
+  --text-dark: #f5f0ff;
+  --card-bg: #2a1258;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: var(--cor0); color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* BARRA SUPERIOR */
+.top-bar {
+  position: sticky; top: 0; z-index: 60;
+  background: linear-gradient(90deg, #250469 0%, #370799 50%, #250469 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.7rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; min-width: 0; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  background: var(--yellow-bright); display: grid; place-items: center; font-size: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.brand strong {
+  font-family: "Anton", sans-serif; font-weight: 400; color: #fff;
+  font-size: 1.05rem; letter-spacing: 0.5px; text-transform: uppercase;
+  display: block; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand span { font-size: 0.6rem; letter-spacing: 2px; color: var(--yellow-bright); font-weight: 700; }
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.12);
+  color: var(--yellow-bright); font-size: 1rem; cursor: pointer;
+}
+
+/* HERO MINIMALISTA */
+.mini-hero {
+  background: linear-gradient(160deg, #1E0452 0%, #350493 60%, #5500AA 100%);
+  color: #fff; padding: 1.6rem 1.1rem 1.5rem; text-align: center;
+}
+.mini-hero .pill {
+  display: inline-block; background: var(--yellow-bright); color: #1f084d;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+  padding: 0.35rem 0.9rem; border-radius: 999px; margin-bottom: 0.8rem;
+}
+.mini-hero h1 {
+  font-family: "Anton", sans-serif; font-weight: 400;
+  font-size: clamp(1.5rem, 7vw, 2.1rem); text-transform: uppercase; line-height: 1.1;
+}
+.mini-hero h1 .hl { color: var(--yellow-bright); }
+.mini-hero p { font-size: 0.86rem; margin-top: 0.5rem; color: rgba(255,255,255,0.88); line-height: 1.5; }
+
+/* BUSCA */
+.search-wrap { padding: 0.9rem 1.1rem 0.3rem; position: relative; }
+.search-wrap input {
+  width: 100%; min-height: 46px;
+  border: 1px solid rgba(56,7,150,0.25); border-radius: 999px;
+  padding: 0.6rem 1rem 0.6rem 2.3rem; font-size: 0.9rem; font-family: inherit;
+  background: var(--card-bg); color: var(--text-dark); outline: none;
+}
+body.dark-mode .search-wrap input { border-color: rgba(255,255,255,0.2); color: #f5f0ff; }
+.search-wrap::before {
+  content: "🔍"; position: absolute; left: 1.6rem; top: calc(0.9rem + 23px);
+  font-size: 0.85rem; pointer-events: none;
+}
+.search-results {
+  display: none; position: absolute; top: calc(100% + 4px); left: 1.1rem; right: 1.1rem;
+  background: #240463; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px;
+  max-height: 270px; overflow-y: auto; box-shadow: 0 14px 30px rgba(0,0,0,0.45); z-index: 300;
+}
+.search-results.open { display: block; }
+.search-result-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.6rem 0.9rem; color: #fff; text-decoration: none;
+  font-size: 0.88rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: rgba(255,217,25,0.18); }
+.search-result-tag { font-size: 0.66rem; text-transform: uppercase; opacity: 0.75; }
+.search-empty { padding: 0.8rem 0.9rem; font-size: 0.84rem; color: rgba(255,255,255,0.7); }
+
+/* ABAS SEGMENTADAS */
+.seg-tabs {
+  display: flex; gap: 0.35rem; margin: 0.8rem 1.1rem 1rem;
+  background: rgba(36,4,99,0.08); border-radius: 999px; padding: 0.3rem;
+}
+body.dark-mode .seg-tabs { background: rgba(255,255,255,0.08); }
+.seg-tab {
+  flex: 1; min-height: 46px; border: none; border-radius: 999px;
+  font-family: inherit; font-weight: 800; font-size: 0.86rem;
+  background: transparent; color: var(--purple-deep); cursor: pointer;
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+body.dark-mode .seg-tab { color: #d9c9ff; }
+.seg-tab.active { background: var(--purple-deep); color: var(--yellow-bright); }
+
+/* GRADE DE CARDS */
+.card-grid {
+  display: grid; grid-template-columns: 1fr; gap: 0.8rem; padding: 0 1.1rem 1.4rem;
+}
+@media (min-width: 480px) { .card-grid { grid-template-columns: 1fr 1fr; } }
+.content-card {
+  display: flex; align-items: center; gap: 0.9rem; min-height: 76px;
+  padding: 0.95rem 1.05rem; border-radius: 18px; text-decoration: none;
+  background: var(--card-bg); border: 1px solid rgba(56,7,150,0.12); color: var(--text-dark);
+  transition: transform 0.15s ease;
+}
+.content-card:active { transform: scale(0.97); }
+.content-card .thumb {
+  width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 1.5rem; color: #fff;
+}
+.content-card .txt { min-width: 0; }
+.content-card .txt strong { display: block; font-size: 0.98rem; line-height: 1.25; }
+.content-card .txt span { font-size: 0.74rem; color: var(--orange-cta); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.t1 { background: linear-gradient(135deg, #380796, #6c3be0); }
+.t2 { background: linear-gradient(135deg, #ff5a00, #ff8a3d); }
+.t3 { background: linear-gradient(135deg, #160738, #350493); }
+.t4 { background: linear-gradient(135deg, #b0063f, #e4436b); }
+
+.panel-hidden { display: none !important; }
+
+/* RODAPÉ */
+.foot-note {
+  text-align: center; padding: 1.2rem 1.1rem 1.6rem;
+  font-size: 0.76rem; color: rgba(0,0,0,0.55);
+  border-top: 1px solid rgba(0,0,0,0.07);
+}
+body.dark-mode .foot-note { color: rgba(255,255,255,0.55); border-color: rgba(255,255,255,0.08); }
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="#inicio">
+      <div class="brand-logo" aria-label="Logo Sociologia Anotada">🎯</div>
+      <div><strong>Sociologia Anotada</strong><span>ENEM · VESTIBULARES</span></div>
+    </a>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tonalidade">🌙</button>
+  </header>
+
+  <section class="mini-hero">
+    <span class="pill">✍ Método: anota aí!</span>
+    <h1>Sociologia <span class="hl">direto ao ponto</span></h1>
+    <p>Escolha um conteúdo abaixo e comece a construir suas anotações.</p>
+  </section>
+
+  <div class="search-wrap">
+    <input type="search" id="searchInput" placeholder="Buscar Marx, Cidadania, Foucault…" aria-label="Buscar conteúdo" autocomplete="off" />
+    <div id="searchResults" class="search-results" role="listbox"></div>
+  </div>
+
+  <div class="seg-tabs" role="tablist">
+    <button type="button" class="seg-tab active" id="tabAutores" role="tab" aria-selected="true">👩‍🏫 Autores</button>
+    <button type="button" class="seg-tab" id="tabEixos" role="tab" aria-selected="false">🧭 Eixos</button>
+  </div>
+
+  <section id="panelAutores" class="card-grid">
+    <a class="content-card" href="karlmarx.html">
+      <div class="thumb t1">✊</div>
+      <div class="txt"><strong>Karl Marx</strong><span>Clássico · Classes e conflito</span></div>
+    </a>
+    <a class="content-card" href="maxweber.html">
+      <div class="thumb t2">⚖️</div>
+      <div class="txt"><strong>Max Weber</strong><span>Clássico · Ação social</span></div>
+    </a>
+    <a class="content-card" href="hannaharendt.html">
+      <div class="thumb t3">🕊️</div>
+      <div class="txt"><strong>Hannah Arendt</strong><span>Moderna · Poder e política</span></div>
+    </a>
+    <a class="content-card" href="michelfoucault.html">
+      <div class="thumb t4">🔒</div>
+      <div class="txt"><strong>Michel Foucault</strong><span>Contemporâneo · Poder e saber</span></div>
+    </a>
+    <a class="content-card" href="autor.html">
+      <div class="thumb t1">📚</div>
+      <div class="txt"><strong>Todos os autores</strong><span>Índice completo</span></div>
+    </a>
+  </section>
+
+  <section id="panelEixos" class="card-grid panel-hidden">
+    <a class="content-card" href="cidadaniaejustica.html">
+      <div class="thumb t1">🗳️</div>
+      <div class="txt"><strong>Cidadania e Justiça</strong><span>Eixo-temático</span></div>
+    </a>
+    <a class="content-card" href="relacoesculturais.html">
+      <div class="thumb t2">🎭</div>
+      <div class="txt"><strong>Relações Culturais</strong><span>Eixo-temático</span></div>
+    </a>
+    <a class="content-card" href="relacoesetnicorraciais.html">
+      <div class="thumb t3">🤝</div>
+      <div class="txt"><strong>Relações Étnico-raciais</strong><span>Eixo-temático</span></div>
+    </a>
+    <a class="content-card" href="relacoesdegenero.html">
+      <div class="thumb t4">💜</div>
+      <div class="txt"><strong>Relações de Gênero</strong><span>Eixo-temático</span></div>
+    </a>
+    <a class="content-card" href="eixo.html">
+      <div class="thumb t1">🗂️</div>
+      <div class="txt"><strong>Todos os eixos</strong><span>Índice completo</span></div>
+    </a>
+  </section>
+
+  <div class="foot-note">
+    © Sociologia Anotada — Crie suas próprias anotações, invente seu modo de estudar! ✎
+  </div>
+
+  <script>
+    // Tema
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    // Abas Autores / Eixos
+    const tabAutores = document.getElementById("tabAutores");
+    const tabEixos = document.getElementById("tabEixos");
+    const panelAutores = document.getElementById("panelAutores");
+    const panelEixos = document.getElementById("panelEixos");
+    function trocarAba(mostrarAutores) {
+      tabAutores.classList.toggle("active", mostrarAutores);
+      tabEixos.classList.toggle("active", !mostrarAutores);
+      tabAutores.setAttribute("aria-selected", mostrarAutores);
+      tabEixos.setAttribute("aria-selected", !mostrarAutores);
+      panelAutores.classList.toggle("panel-hidden", !mostrarAutores);
+      panelEixos.classList.toggle("panel-hidden", mostrarAutores);
+    }
+    tabAutores?.addEventListener("click", () => trocarAba(true));
+    tabEixos?.addEventListener("click", () => trocarAba(false));
+
+    // Busca estritamente pelo início das palavras (1ª palavra, 2ª palavra, 3ª palavra...)
+    const SEARCH_ITEMS = [
+      { label: "Karl Marx", url: "karlmarx.html", tag: "Autor" },
+      { label: "Max Weber", url: "maxweber.html", tag: "Autor" },
+      { label: "Hannah Arendt", url: "hannaharendt.html", tag: "Autor" },
+      { label: "Michel Foucault", url: "michelfoucault.html", tag: "Autor" },
+      { label: "Por Autor", url: "autor.html", tag: "Índice" },
+      { label: "Cidadania e Justiça", url: "cidadaniaejustica.html", tag: "Eixo" },
+      { label: "Relações Culturais", url: "relacoesculturais.html", tag: "Eixo" },
+      { label: "Relações Étnico-raciais", url: "relacoesetnicorraciais.html", tag: "Eixo" },
+      { label: "Relações de Gênero", url: "relacoesdegenero.html", tag: "Eixo" },
+      { label: "Por Eixo-temático", url: "eixo.html", tag: "Índice" },
+      { label: "O Exame Anotado", url: "exameanotado.html", tag: "ENEM" },
+      { label: "Pensamento Crítico", url: "pensamentocritico.html", tag: "ENEM" },
+      { label: "Incidência Anotada", url: "incidenciaanotada.html", tag: "ENEM" }
+    ];
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+
+    function normalizar(t) {
+      return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+    function posicaoInicioPalavra(label, query) {
+      const palavras = label.split(/[\s-]+/);
+      for (let i = 0; i < palavras.length; i++) {
+        if (palavras[i].startsWith(query)) return i;
+      }
+      return null;
+    }
+    function filtrar(termo) {
+      const q = normalizar(termo);
+      if (!q) return [];
+      return SEARCH_ITEMS
+        .map((it) => ({ it, p: posicaoInicioPalavra(normalizar(it.label), q) }))
+        .filter((e) => e.p !== null)
+        .sort((a, b) => a.p - b.p)
+        .map((e) => e.it);
+    }
+    function render(itens) {
+      if (!searchInput.value.trim()) {
+        searchResults.classList.remove("open");
+        searchResults.innerHTML = "";
+        return;
+      }
+      if (!itens.length) {
+        searchResults.innerHTML = '<div class="search-empty">Nenhum resultado encontrado.</div>';
+      } else {
+        searchResults.innerHTML = itens.map((it) =>
+          `<a href="${it.url}" class="search-result-item"><span>${it.label}</span><span class="search-result-tag">${it.tag}</span></a>`
+        ).join("");
+      }
+      searchResults.classList.add("open");
+    }
+    searchInput?.addEventListener("input", () => render(filtrar(searchInput.value)));
+    searchInput?.addEventListener("focus", () => {
+      if (searchInput.value.trim()) render(filtrar(searchInput.value));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) searchResults.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
