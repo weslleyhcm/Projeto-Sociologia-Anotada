@@ -188,20 +188,27 @@
       document.body.classList.toggle("dark-mode");
     });
 
-    // Busca por início de palavra (1ª, 2ª, ...) e, sucessivamente, a partir da 2ª letra
+    // Busca estritamente pelo início das palavras (1ª palavra, 2ª palavra, 3ª palavra...)
     const SEARCH_ITEMS = [
-      { label: "O Exame Anotado", url: "exameanotado.html", tag: "ENEM" },
-      { label: "Pensamento Crítico", url: "pensamentocritico.html", tag: "ENEM" },
-      { label: "Incidência Anotada", url: "incidenciaanotada.html", tag: "ENEM" },
-      { label: "Por Autor", url: "autor.html", tag: "Questões" },
-      { label: "Autor", url: "autor.html", tag: "Questões" },
-      { label: "Por Eixo-temático", url: "eixo.html", tag: "Questões" },
-      { label: "Eixo", url: "eixo.html", tag: "Questões" },
-      { label: "Karl Marx", url: "karlmarx.html", tag: "Autor" },
-      { label: "Max Weber", url: "maxweber.html", tag: "Autor" },
-      { label: "Émile Durkheim", url: "emiledurkheim.html", tag: "Autor" },
-      { label: "Hannah Arendt", url: "hannahaarendt.html", tag: "Autor" },
-      { label: "Cidadania e Justiça", url: "cidadaniaejustica.html", tag: "Eixo" }
+      { label: "O Exame Anotado", url: "exameanotado.html", tag: "" },
+      { label: "Pensamento Crítico", url: "pensamentocritico.html", tag: "" },
+      { label: "Incidência Anotada", url: "incidenciaanotada.html", tag: "" },
+      { label: "Por Autor", url: "autor.html", tag: "" },
+      { label: "Autor", url: "autor.html", tag: "" },
+      { label: "Por Eixo-temático", url: "eixo.html", tag: "" },
+      { label: "Eixo", url: "eixo.html", tag: "" },
+
+      // Autores
+      { label: "Karl Marx", url: "karlmarx.html", tag: "" },
+      { label: "Max Weber", url: "maxweber.html", tag: "" },
+      { label: "Hannah Arendt", url: "hannaharendt.html", tag: "" },
+      { label: "Michel Foucault", url: "michelfoucault.html", tag: "" },
+
+      // Eixos-temáticos
+      { label: "Cidadania e Justiça", url: "cidadaniaejustica.html", tag: "" },
+      { label: "Relações Culturais", url: "relacoesculturais.html", tag: "" },
+      { label: "Relações Étnico-raciais", url: "relacoesetnicorraciais.html", tag: "" },
+      { label: "Relações de Gênero", url: "relacoesdegenero.html", tag: "" }
     ];
 
     const searchInput = document.getElementById("searchInput");
@@ -216,54 +223,29 @@
         .trim();
     }
 
-    // Retorna a pontuação da melhor posição encontrada:
-    // 0, 1, 2... = início da 1ª, 2ª, 3ª... palavra
-    // 100 + idx = ocorrência a partir da 2ª letra (idx >= 1) de alguma palavra
-    function pontuacaoBusca(labelLimpo, query) {
+    // Retorna o índice da palavra cujo início bate com o termo (0 = 1ª palavra, 1 = 2ª palavra...),
+    // ou null se nenhuma palavra começar com o termo digitado.
+    function posicaoInicioPalavra(labelLimpo, query) {
       const palavras = labelLimpo.split(/[\s-]+/);
-      let melhor = Infinity;
-
-      palavras.forEach((palavra, indicePalavra) => {
-        if (palavra.startsWith(query)) {
-          melhor = Math.min(melhor, indicePalavra);
-        } else {
-          const posNaPalavra = palavra.indexOf(query);
-          if (posNaPalavra > 0) {
-            melhor = Math.min(melhor, 100 + posNaPalavra);
-          }
+      for (let i = 0; i < palavras.length; i++) {
+        if (palavras[i].startsWith(query)) {
+          return i;
         }
-      });
-
-      return melhor;
+      }
+      return null;
     }
 
     function filtrarItens(termo) {
       const query = normalizarTexto(termo);
       if (!query) return [];
 
-      const comInicioPalavra = SEARCH_ITEMS
-        .map((item) => ({
-          item,
-          score: pontuacaoBusca(normalizarTexto(item.label), query)
-        }))
-        .filter((entry) => entry.score < 100);
-
-      // Se existir palavra começando com o termo, mostra apenas elas (1ª, 2ª palavra...),
-      // sem misturar letras no meio de outras palavras
-      if (comInicioPalavra.length > 0) {
-        return comInicioPalavra
-          .sort((a, b) => a.score - b.score)
-          .map((entry) => entry.item);
-      }
-
-      // Caso contrário, avança sucessivamente para a 2ª letra em diante
       return SEARCH_ITEMS
         .map((item) => ({
           item,
-          score: pontuacaoBusca(normalizarTexto(item.label), query)
+          posicao: posicaoInicioPalavra(normalizarTexto(item.label), query)
         }))
-        .filter((entry) => entry.score >= 100)
-        .sort((a, b) => a.score - b.score)
+        .filter((entry) => entry.posicao !== null)
+        .sort((a, b) => a.posicao - b.posicao)
         .map((entry) => entry.item);
     }
 
