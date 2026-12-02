@@ -378,7 +378,7 @@ main {
 }
 
 section.imagem {
-  background-color: #250b5e;
+  background-color: #5500aa;
   color: var(--white);
   box-shadow: inset 6px 6px 13px rgba(0, 0, 0, 0.35);
   background-size: contain;
