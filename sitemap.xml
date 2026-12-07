@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Página Inicial -->
+  <url>
+    <loc>https://sociologiaanotada.com.br/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Seção ENEM -->
+  <url>
+    <loc>https://sociologiaanotada.com.br/exameanotado.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/pensamentocritico.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/incidenciaanotada.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Índices de Questões -->
+  <url>
+    <loc>https://sociologiaanotada.com.br/autor.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/eixo.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Autores -->
+  <url>
+    <loc>https://sociologiaanotada.com.br/karlmarx.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/maxweber.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/hannaharendt.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/michelfoucault.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Eixos Temáticos -->
+  <url>
+    <loc>https://sociologiaanotada.com.br/cidadaniaejustica.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/relacoesculturais.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/relacoesetnicoraciais.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociologiaanotada.com.br/relacoesdegenero.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>
