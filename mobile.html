@@ -563,7 +563,7 @@ body.dark-mode .foot-note { color: rgba(255,255,255,0.55); border-color: rgba(25
         searchResults.innerHTML = '<div class="search-empty">Nenhum resultado encontrado.</div>';
       } else {
         searchResults.innerHTML = itens.map((it) =>
-          `<a href="${it.url}" class="search-result-item"><span>${it.label}</span><span class="search-result-tag">${it.tag}</span></a>`
+          `<a href="${it.url}" class="search-result-item"><span>${it.label}</span></a>`
         ).join("");
       }
       searchResults.classList.add("open");
